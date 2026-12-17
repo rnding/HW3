@@ -99,7 +99,7 @@ public class Polynomial {
 			i++;
 		}
 
-		if (i < this.getDegree())
+		if (i <= this.getDegree())
 		{
 			while (i <= this.getDegree())
 			{
@@ -168,7 +168,6 @@ public class Polynomial {
 		{
 			newCoefficients[i-1] = i * this.getCoefficient(i);
 		}
-		System.out.println(newCoefficients[0] + newCoefficients[1]);
 		return new Polynomial(newCoefficients);
 	}
 
@@ -182,7 +181,7 @@ public class Polynomial {
 		if (firstDerivative.computePolynomial(x) == 0)
 		{
 			Polynomial secondDerivative = firstDerivative.getFirstDerivation();
-			if (secondDerivative.computePolynomial(x) == 0)
+			if (secondDerivative.computePolynomial(x) != 0)
 			{
 				return true;
 			}
