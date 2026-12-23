@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 
 public class CollectionsExercise {
 
@@ -55,10 +56,9 @@ public class CollectionsExercise {
 	 * @pre: the numbers in lst are not negative
 	 * @post: lst is not changed
 	 */
-	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		List<Integer> lstCopy = new ArrayList<Integer>(lst);
-		weirdComparator myComparator = new weirdComparator(p);
-		Collections.sort(lstCopy, myComparator);	
+	public static List<Integer> weirdSort(List<Integer> lst, int p) {
+		List<Integer> lstCopy = new ArrayList<>(lst);
+		Collections.sort(lstCopy, Comparator.comparingDouble((Integer n) -> Math.cos(n % p)));
 		return lstCopy;
 	}
 }
