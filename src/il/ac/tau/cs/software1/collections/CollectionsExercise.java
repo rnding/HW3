@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class CollectionsExercise {
 
@@ -55,7 +57,9 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> lstCopy = new ArrayList<Integer>(lst);
+		weirdComparator myComparator = new weirdComparator(p);
+		Collections.sort(lstCopy, myComparator);	
+		return lstCopy;
 	}
 }
